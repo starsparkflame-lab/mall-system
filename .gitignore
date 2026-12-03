@@ -24,3 +24,6 @@ Thumbs.db
 # 本地环境
 *.local
 .env.local
+
+bin/
+*.class
