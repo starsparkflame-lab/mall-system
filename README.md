@@ -21,6 +21,12 @@
 ```
 mall-system/
 ├── pom.xml
+├── docs/                                    项目文档
+│   ├── springbootr3e34gsk数据库文档.doc      数据库设计说明
+│   └── springboot开发文档.docx               开发说明
+├── 1-启动后端.bat                             Windows 一键启动后端
+├── 2-启动后台管理.bat                         Windows 一键启动后台管理
+├── 3-启动前台商城.bat                         Windows 一键启动前台商城
 ├── db/springbootr3e34gsk.sql                建库脚本（18 张表，含演示数据）
 └── src/main/
     ├── java/com/.../                          controller / service / mapper / entity
