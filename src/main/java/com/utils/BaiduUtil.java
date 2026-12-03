@@ -1,4 +1,4 @@
-package com.utils;
+﻿package com.utils;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -16,22 +16,22 @@ import com.baidu.aip.bodyanalysis.AipBodyAnalysis;
 import com.baidu.aip.imageclassify.AipImageClassify;
 
 /**
-* 类说明 : 
+* 绫昏鏄?: 
 */
 
 public class BaiduUtil {
 	
     /**
-     * 根据经纬度获得省市区信息
-     * @param lon 纬度
-     * @param lat 经度
-     * @param coordtype 经纬度坐标系
+     * 鏍规嵁缁忕含搴﹁幏寰楃渷甯傚尯淇℃伅
+     * @param lon 绾害
+     * @param lat 缁忓害
+     * @param coordtype 缁忕含搴﹀潗鏍囩郴
      * @return
      */
     public static Map<String, String> getCityByLonLat(String key, String lng, String lat) {
         String location = lat + "," + lng;
         try {
-            //拼装url
+            //鎷艰url
             String url = "http://api.map.baidu.com/reverse_geocoding/v3/?ak="+key+"&output=json&coordtype=wgs84ll&location="+location;
             String result = HttpClientUtils.doGet(url);
             JSONObject o = new JSONObject(result);
@@ -48,35 +48,35 @@ public class BaiduUtil {
     }
 
     /**
-	     * 获取API访问token
-	     * 该token有一定的有效期，需要自行管理，当失效时需重新获取.
-	     * @param ak - 百度云官网获取的 API Key
-	     * @param sk - 百度云官网获取的 Securet Key
+	     * 鑾峰彇API璁块棶token
+	     * 璇oken鏈変竴瀹氱殑鏈夋晥鏈燂紝闇€瑕佽嚜琛岀鐞嗭紝褰撳け鏁堟椂闇€閲嶆柊鑾峰彇.
+	     * @param ak - 鐧惧害浜戝畼缃戣幏鍙栫殑 API Key
+	     * @param sk - 鐧惧害浜戝畼缃戣幏鍙栫殑 Securet Key
 	     * @return assess_token
 	     */
     public static String getAuth(String ak, String sk) {
-        // 获取token地址
+        // 鑾峰彇token鍦板潃
         String authHost = "https://aip.baidubce.com/oauth/2.0/token?";
         String getAccessTokenUrl = authHost
-                // 1. grant_type为固定参数
+                // 1. grant_type涓哄浐瀹氬弬鏁?
                 + "grant_type=client_credentials"
-                // 2. 官网获取的 API Key
+                // 2. 瀹樼綉鑾峰彇鐨?API Key
                 + "&client_id=" + ak
-                // 3. 官网获取的 Secret Key
+                // 3. 瀹樼綉鑾峰彇鐨?Secret Key
                 + "&client_secret=" + sk;
         try {
             URL realUrl = new URL(getAccessTokenUrl);
-            // 打开和URL之间的连接
+            // 鎵撳紑鍜孶RL涔嬮棿鐨勮繛鎺?
             HttpURLConnection connection = (HttpURLConnection) realUrl.openConnection();
             connection.setRequestMethod("GET");
             connection.connect();
-            // 获取所有响应头字段
+            // 鑾峰彇鎵€鏈夊搷搴斿ご瀛楁
             Map<String, List<String>> map = connection.getHeaderFields();
-            // 遍历所有的响应头字段
+            // 閬嶅巻鎵€鏈夌殑鍝嶅簲澶村瓧娈?
             for (String key : map.keySet()) {
                 System.err.println(key + "--->" + map.get(key));
             }
-            // 定义 BufferedReader输入流来读取URL的响应
+            // 瀹氫箟 BufferedReader杈撳叆娴佹潵璇诲彇URL鐨勫搷搴?
             BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
             String result = "";
             String line;
@@ -84,37 +84,37 @@ public class BaiduUtil {
                 result += line;
             }
             /**
-             * 返回结果示例
+             * 杩斿洖缁撴灉绀轰緥
              */
             System.err.println("result:" + result);
             org.json.JSONObject jsonObject = new org.json.JSONObject(result);
             String access_token = jsonObject.getString("access_token");
             return access_token;
         } catch (Exception e) {
-            System.err.printf("获取token失败！");
+            System.err.printf("鑾峰彇token澶辫触锛?);
             e.printStackTrace(System.err);
         }
         return null;
     }
 
-    //设置APPID/AK/SK
-    public static final String APP_ID = "49214550";
-    public static final String API_KEY = "7Otjpv2kn0ljQk45qXOXh5MO";
-    public static final String SECRET_KEY = "BMfbXRbTIVaB4C3SbRTtGqDv1wHDvyXS";
+    //璁剧疆APPID/AK/SK
+    public static final String APP_ID = "${BAIDU_APP_ID}";
+    public static final String API_KEY = "${BAIDU_API_KEY}";
+    public static final String SECRET_KEY = "${BAIDU_SECRET_KEY}";
     private static AipOcr ocrClient = null;
 
     /**
-     * 识别图片上的文本内容，转成文字字符串返回
-     * @param imagePath 图片文件的路径
+     * 璇嗗埆鍥剧墖涓婄殑鏂囨湰鍐呭锛岃浆鎴愭枃瀛楀瓧绗︿覆杩斿洖
+     * @param imagePath 鍥剧墖鏂囦欢鐨勮矾寰?
      */
     public static String generalString(String imagePath, boolean isNewline){
         try{
             HashMap<String, String> options = new HashMap<String, String>();
-            options.put("language_type", "CHN_ENG"); //CHN_ENG:中英文混合， ENG:英文
-            options.put("detect_direction", "true"); //是否检测图像朝向，默认不检测，即：false
-            options.put("detect_language", "true"); //是否检测语言，默认不检测。
-            options.put("probability", "false"); //是否返回识别结果中每一行的置信度
-            //通用文字识别
+            options.put("language_type", "CHN_ENG"); //CHN_ENG:涓嫳鏂囨贩鍚堬紝 ENG:鑻辨枃
+            options.put("detect_direction", "true"); //鏄惁妫€娴嬪浘鍍忔湞鍚戯紝榛樿涓嶆娴嬶紝鍗筹細false
+            options.put("detect_language", "true"); //鏄惁妫€娴嬭瑷€锛岄粯璁や笉妫€娴嬨€?
+            options.put("probability", "false"); //鏄惁杩斿洖璇嗗埆缁撴灉涓瘡涓€琛岀殑缃俊搴?
+            //閫氱敤鏂囧瓧璇嗗埆
             if(ocrClient==null) {
                 ocrClient = new AipOcr(APP_ID, API_KEY, SECRET_KEY);
                 ocrClient.setConnectionTimeoutInMillis(5000);
@@ -159,9 +159,9 @@ public class BaiduUtil {
     }
 
     public static JSONObject animalDetect(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipImageClassify aic = new AipImageClassify(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         params.put("baike_num", "1");
         JSONObject res = aic.animalDetect(imgPath, params);
@@ -170,9 +170,9 @@ public class BaiduUtil {
     }
 
     public static JSONObject dishDetect(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipImageClassify aic = new AipImageClassify(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         params.put("baike_num", "1");
         JSONObject res = aic.dishDetect(imgPath, params);
@@ -181,9 +181,9 @@ public class BaiduUtil {
     }
 
     public static JSONObject plantDetect(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipImageClassify aic = new AipImageClassify(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         params.put("baike_num", "1");
         JSONObject res = aic.plantDetect(imgPath, params);
@@ -192,9 +192,9 @@ public class BaiduUtil {
     }
 
     public static JSONObject advancedGeneral(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipImageClassify aic = new AipImageClassify(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         params.put("baike_num", "1");
         JSONObject res = aic.advancedGeneral(imgPath, params);
@@ -203,9 +203,9 @@ public class BaiduUtil {
     }
     
     public static JSONObject carDetect(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipImageClassify aic = new AipImageClassify(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         params.put("baike_num", "1");
         JSONObject res = aic.carDetect(imgPath, params);
@@ -214,9 +214,9 @@ public class BaiduUtil {
     }
 
     public static JSONObject bodyNum(String imgPath) {
-        //初始化
+        //鍒濆鍖?
         AipBodyAnalysis aba = new AipBodyAnalysis(APP_ID, API_KEY, SECRET_KEY);
-        //返回JSON格式的数据
+        //杩斿洖JSON鏍煎紡鐨勬暟鎹?
         HashMap<String, String> params = new HashMap<String, String>();
         JSONObject res = aba.bodyNum(imgPath, params);
         System.out.println(res.toString(2));
