@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.log
+serve.log
+npminstall-debug.log
+run.log
+run.log.err
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地环境
+*.local
+.env.local
