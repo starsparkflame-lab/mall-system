@@ -1,0 +1,54 @@
+# 密钥 / 签名
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.apk
+*.aab
+*.idsig
+*-signed.*
+*-unsigned.*
+keystore.properties
+
+# 环境
+.env
+.env.*
+
+# 构建产物
+node_modules/
+target/
+build/
+out/
+bin/
+obj/
+.gradle/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.class
+*.jar
+*.war
+dist/
+.cache/
+*.log
+*.log.*
+logs/
+
+# 数据库
+*.mv.db
+*.sqlite*
+data/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.bak.*
+*.orig

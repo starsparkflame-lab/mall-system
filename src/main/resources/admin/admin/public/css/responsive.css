@@ -1,0 +1,49 @@
+/* ============================================================
+   手机端显示为「电脑版缩小版」
+   原理：把视口固定为桌面宽度（1200px），浏览器会自动整体缩放
+   效果：手机上看到的就是电脑版画面，等比缩小，不重排、不变形
+   ============================================================ */
+
+/* ---------- 1. 全局兜底 ---------- */
+html,
+body {
+    -webkit-text-size-adjust: 100%;
+}
+
+/* 页面保持桌面宽度，不被手机挤窄 */
+body,
+#app {
+    min-width: 1200px;
+}
+
+/* ---------- 2. 图片 ---------- */
+img,
+video,
+canvas,
+iframe {
+    max-width: 100% !important;
+}
+
+.el-card img,
+.el-image img,
+[class*="card"] img {
+    object-fit: cover;
+}
+
+/* ---------- 3. 表格窄屏可横向滚动 ---------- */
+.el-table {
+    width: 100% !important;
+}
+.el-table__body-wrapper,
+.el-table__header-wrapper {
+    overflow-x: auto !important;
+}
+
+/* ---------- 4. 触摸设备：加大点击区域（不影响布局）---------- */
+@media (pointer: coarse) {
+    .el-button,
+    .el-menu-item,
+    .el-tabs__item {
+        min-height: 36px;
+    }
+}
